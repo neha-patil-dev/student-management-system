@@ -1,0 +1,43 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<div class="d-flex justify-content-center align-items-center" style="height:80vh;">
+    <div class="card shadow p-4" style="width:350px; border-radius:15px;">
+
+        <h3 class="text-center mb-4">📝 Register</h3>
+
+        <form method="post" asp-action="Register">
+            <div class="mb-3">
+                <label>Name</label>
+                <input type="text" name="Name" class="form-control" placeholder="Enter name" />
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="Email" class="form-control" placeholder="Enter email" />
+            </div>
+
+            <div class="mb-3">
+                <label>Password</label>
+                <input type="password" name="Password" class="form-control" placeholder="Enter password" />
+            </div>
+
+            <div class="mb-3">
+                <label>Confirm Password</label>
+                <input type="password" class="form-control" placeholder="Confirm password" />
+            </div>
+
+            <button class="btn btn-success w-100">Register</button>
+            @if (ViewBag.Message != null)
+            {
+                <p class="text-success text-center mt-3">@ViewBag.Message</p>
+            }
+            <p class="text-center mt-3">
+                Already have an account?
+                <a href="/Account/Login">Login</a>
+            </p>
+        </form>
+
+    </div>
+</div>
